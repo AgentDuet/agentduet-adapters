@@ -25,6 +25,6 @@ jobs:
       statuses: write
     with:
       policy_ref: v1
-      fail_on: critical
+      fail_on: medium
     secrets:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PUBLIC }}
