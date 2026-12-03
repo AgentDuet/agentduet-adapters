@@ -1,0 +1,14 @@
+# Managed by AgentDuet/.github (created if missing; edit freely afterwards).
+# Changes to CI, policy files and dependencies need a review from the principal team (org leads), so an AI agent or
+# contributor cannot weaken the checks or add a dependency without a human code owner approving.
+/.github/            @AgentDuet/principal
+/CODEOWNERS          @AgentDuet/principal
+go.mod               @AgentDuet/principal
+go.sum               @AgentDuet/principal
+pyproject.toml       @AgentDuet/principal
+uv.lock              @AgentDuet/principal
+requirements*.txt    @AgentDuet/principal
+setup.py             @AgentDuet/principal
+package.json         @AgentDuet/principal
+package-lock.json    @AgentDuet/principal
+Dockerfile           @AgentDuet/principal
