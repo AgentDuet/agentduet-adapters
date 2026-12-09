@@ -8,6 +8,9 @@ bug is invisible in the call itself and only shows up in anything that reads Tra
 (logging, guardrails). Config-only fix, so a config-only test is what catches a regression.
 """
 
+import pytest
+
+from agentduet_adapters import gemini
 from agentduet_adapters.gemini import GeminiLive
 
 # Config-only tests: the client needs a key value but never connects here, so a placeholder
@@ -25,3 +28,21 @@ def test_max_output_tokens_is_set_generously_by_default():
 def test_max_output_tokens_is_configurable():
     live_config = GeminiLive(api_key=DUMMY_KEY, max_output_tokens=2048)._live_config()
     assert live_config.max_output_tokens == 2048
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [({}, "v1beta"), ({"api_version": "v1alpha"}, "v1alpha")],
+    ids=["default", "custom"],
+)
+def test_api_version_is_passed_to_client(monkeypatch, kwargs, expected):
+    # BidiGenerateContent is not served on v1; google-genai>=3 defaults to v1 and fails
+    # the live WebSocket handshake with HTTP 404 unless v1beta is pinned.
+    captured: dict = {}
+
+    def fake_client(**client_kwargs):
+        captured.update(client_kwargs)
+
+    monkeypatch.setattr(gemini.genai, "Client", fake_client)
+    GeminiLive(api_key=DUMMY_KEY, **kwargs)
+    assert captured["http_options"].api_version == expected

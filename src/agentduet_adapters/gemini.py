@@ -32,6 +32,7 @@ except ImportError as e:  # pragma: no cover
     ) from e
 
 DEFAULT_MODEL = "models/gemini-3.1-flash-live-preview"
+API_VERSION = "v1beta"
 SAMPLE_RATE = 24000
 GREETING = "The caller has just connected. Greet them."
 DEFAULT_INSTRUCTION = "You are a helpful, friendly voice assistant. Keep replies short."
@@ -83,6 +84,7 @@ class GeminiLive(VoiceModel):
         api_key: Optional[str] = None,
         greeting: str = GREETING,
         max_output_tokens: int = 8192,
+        api_version: str = API_VERSION,
     ):
         self._instruction = persona if persona is not None else instruction
         self._tool_declarations = tools or []
@@ -90,7 +92,14 @@ class GeminiLive(VoiceModel):
         self._model = model
         self._greeting = greeting
         self._max_output_tokens = max_output_tokens
-        self._client = genai.Client(vertexai=False, api_key=api_key or os.getenv("GEMINI_API_KEY"))
+        # BidiGenerateContent (Gemini Live) is only served on v1beta / v1alpha.
+        # google-genai>=3 switched the default client api_version from v1beta to v1,
+        # which causes live.connect() to fail with HTTP 404 unless v1beta is pinned.
+        self._client = genai.Client(
+            vertexai=False,
+            api_key=api_key or os.getenv("GEMINI_API_KEY"),
+            http_options=types.HttpOptions(api_version=api_version),
+        )
 
     def _live_config(self):
         # Pass named args directly (not **kwargs) so the type checker can validate each
