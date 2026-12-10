@@ -39,6 +39,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # tomllib needs Python 3.11+, so name the version rather than rely on the runner's.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
       - id: version
         name: Version is new
         run: |
