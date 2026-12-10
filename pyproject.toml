@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "agentduet-adapters"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Model adapters for the AgentDuet VoiceAgent layer: Gemini Live, xAI Grok Voice, Alibaba Qwen-Omni, Amazon Nova Sonic"
 readme = "README.md"
 requires-python = ">=3.12"
