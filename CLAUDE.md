@@ -54,6 +54,20 @@ installed against it fails at import with a confusing name error.
 - Every adapter change should say in the docstring what was live-validated and when, as
   `gemini.py`, `grok_voice.py` and `qwen.py` already do. "It imports" is not validation.
 
+## Releasing
+
+`.github/workflows/publish.yml` publishes to PyPI. To release:
+
+1. Merge a pull request that bumps `version` in `pyproject.toml` (a `b` or `rc` suffix makes it a
+   pre-release, e.g. `0.1.0b2`).
+2. Run `gh workflow run publish.yml --ref main`, or "Run workflow" on the Actions tab.
+
+The workflow refuses any ref but `main`, and a version that is already tagged or on PyPI. It
+builds, uploads to PyPI, then creates the `v<version>` tag and the GitHub release with notes
+generated from the merged pull requests. No PyPI token is stored: PyPI trusts this workflow in
+the `pypi` environment (trusted publishing). A version can never be uploaded twice, so a broken
+release is fixed with the next version, not a re-upload.
+
 ## Cross-repo changes
 
 A change to the seam is a change to *two* repos. Land the SDK side first (it is the
