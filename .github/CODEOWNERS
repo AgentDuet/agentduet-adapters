@@ -2,6 +2,6 @@
 # Pull requests merge without a human approval once every check and the AI review pass, except
 # changes to CI and policy files: they need a code owner, so an AI agent or contributor cannot
 # switch off the checks that guard its own pull request. The principal team (org leads) or the
-# agentduet-dev team, which maintains this repository, can approve them.
-/.github/            @AgentDuet/principal @AgentDuet/agentduet-dev
-/CODEOWNERS          @AgentDuet/principal @AgentDuet/agentduet-dev
+# samip-team, which maintains this repository, can approve them.
+/.github/            @AgentDuet/principal @AgentDuet/samip-team
+/CODEOWNERS          @AgentDuet/principal @AgentDuet/samip-team
