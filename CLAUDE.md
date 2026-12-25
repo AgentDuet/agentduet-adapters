@@ -16,7 +16,7 @@ core SDK release.
 ## Commands
 
 ```bash
-uv venv && uv pip install -e . --no-deps      # the package itself
+uv venv && uv pip install -e .                # the package itself and the SDK
 uv pip install "google-genai" soxr numpy "aws-sdk-bedrock-runtime<0.10" "smithy-aws-core<0.10"  # vendor SDKs
 uv run pytest -q                              # conformance suite (no network, no credentials)
 uv run ruff format src tests examples && uv run ruff check src tests examples
