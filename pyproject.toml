@@ -47,7 +47,7 @@ gemini = ["google-genai>=1.70.0"]
 grok = []
 qwen = ["soxr>=1.1", "numpy>=2.0"]
 # aws-sdk-bedrock-runtime 0.10 renamed what nova_sonic.py imports.
-nova-sonic = ["aws-sdk-bedrock-runtime>=0.7,<0.10", "smithy-aws-core>=0.7"]
+nova-sonic = ["aws-sdk-bedrock-runtime>=0.7,<0.10", "smithy-aws-core>=0.7,<0.10"]
 all = [
     "agentduet-adapters[gemini]",
     "agentduet-adapters[grok]",
