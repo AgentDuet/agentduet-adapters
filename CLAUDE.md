@@ -16,23 +16,16 @@ core SDK release.
 ## Commands
 
 ```bash
-uv venv && uv pip install -e . --no-deps      # the package itself
-uv pip install "google-genai" soxr numpy aws-sdk-bedrock-runtime smithy-aws-core  # vendor SDKs
+uv venv && uv pip install -e .                # the package itself and the SDK
+uv pip install "google-genai" soxr numpy "aws-sdk-bedrock-runtime<0.10" "smithy-aws-core<0.10"  # vendor SDKs
 uv run pytest -q                              # conformance suite (no network, no credentials)
 uv run ruff format src tests examples && uv run ruff check src tests examples
 uv build                                      # wheel + sdist
 ```
 
-**The published SDK floor (`agentduet>=1.0.0b10`) may not exist on PyPI yet.** The
-`VoiceAgent` layer landed on the SDK's `main` after `1.0.0b9` was published, so until the next
-SDK release, install the SDK from a local checkout instead:
-
-```bash
-uv pip install -e ../wss-sdk-python           # sibling clone, on main or later
-```
-
-Do not "fix" this by lowering the floor: `1.0.0b9` does not export the seam, and an adapter
-installed against it fails at import with a confusing name error.
+**The SDK is limited to `agentduet>=1.1,<2`.** pip may install pre-releases of a package when a
+requirement names one, so a floor such as `>=2.0.0b1`, or no upper limit, can give people who
+install this package an SDK beta. Allow 2.x just before 2.0.0 is stable, with `>=1.1,<3` (#18).
 
 ## Rules
 

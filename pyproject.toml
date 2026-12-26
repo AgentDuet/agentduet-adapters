@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "agentduet-adapters"
-version = "0.1.0b2"
+version = "0.1.0b3"
 description = "Model adapters for the AgentDuet VoiceAgent layer: Gemini Live, xAI Grok Voice, Alibaba Qwen-Omni, Amazon Nova Sonic"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,11 +26,11 @@ classifiers = [
 ]
 
 # The SDK is the only hard dependency: it provides the seam every adapter implements
-# (VoiceModel / ModelSession and the event types). The floor is the first release that
-# exports it; on an older SDK the imports fail at import time with a clear ImportError
-# rather than misbehaving at call time.
+# (VoiceModel / ModelSession and the event types). No pre-release in the requirement, and an
+# upper limit: pip may install pre-releases of a package when a requirement names one, so
+# without these, installing this package could bring in an SDK beta.
 dependencies = [
-    "agentduet>=1.0.0b10",
+    "agentduet>=1.1,<2",
 ]
 
 [project.urls]
@@ -46,7 +46,8 @@ gemini = ["google-genai>=1.70.0"]
 # exists so every adapter has one and `[grok]` never becomes a typo that installs nothing.
 grok = []
 qwen = ["soxr>=1.1", "numpy>=2.0"]
-nova-sonic = ["aws-sdk-bedrock-runtime>=0.7", "smithy-aws-core>=0.7"]
+# aws-sdk-bedrock-runtime 0.10 renamed what nova_sonic.py imports.
+nova-sonic = ["aws-sdk-bedrock-runtime>=0.7,<0.10", "smithy-aws-core>=0.7,<0.10"]
 all = [
     "agentduet-adapters[gemini]",
     "agentduet-adapters[grok]",
