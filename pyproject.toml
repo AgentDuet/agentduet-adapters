@@ -46,8 +46,9 @@ gemini = ["google-genai>=1.70.0"]
 # exists so every adapter has one and `[grok]` never becomes a typo that installs nothing.
 grok = []
 qwen = ["soxr>=1.1", "numpy>=2.0"]
-# aws-sdk-bedrock-runtime 0.10 renamed what nova_sonic.py imports.
-nova-sonic = ["aws-sdk-bedrock-runtime>=0.7,<0.16", "smithy-aws-core>=0.7,<0.20"]
+# aws-sdk-bedrock-runtime 0.10 renamed what nova_sonic.py imports. Raise these limits only
+# together with the adapter, and drop them from `ignore` in .github/dependabot.yml then.
+nova-sonic = ["aws-sdk-bedrock-runtime>=0.7,<0.10", "smithy-aws-core>=0.7,<0.10"]
 all = [
     "agentduet-adapters[gemini]",
     "agentduet-adapters[grok]",
