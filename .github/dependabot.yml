@@ -21,3 +21,9 @@ updates:
     groups:
       pip:
         patterns: ['*']
+    # 0.10 renamed what nova_sonic.py imports, so a newer version needs a change to the adapter.
+    ignore:
+      - dependency-name: aws-sdk-bedrock-runtime
+        versions: ['>=0.10']
+      - dependency-name: smithy-aws-core
+        versions: ['>=0.10']

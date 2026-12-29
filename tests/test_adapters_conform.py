@@ -14,6 +14,7 @@ and ModelSession are method-only protocols.
 """
 
 import importlib
+import importlib.util
 
 import pytest
 from agentduet import ModelSession, VoiceModel
@@ -27,19 +28,34 @@ ADAPTERS = [
 ]
 IDS = [a[1] for a in ADAPTERS]
 
+# The vendor package each extra installs. If it is here, the adapter has to import. `grok` has
+# none: the SDK already brings what it needs, so it always has to import.
+VENDOR = {"gemini": "google.genai", "qwen": "soxr", "nova-sonic": "aws_sdk_bedrock_runtime"}
+
+
+def _installed(package: str) -> bool:
+    try:
+        return importlib.util.find_spec(package) is not None
+    except ModuleNotFoundError:  # the parent package is missing
+        return False
+
 
 def _import_or_skip(module: str, extra: str):
     """Import an adapter, or skip if its vendor SDK is absent.
 
     A missing extra must announce itself: the adapters raise ImportError naming the extra.
     Asserting on that message is what stops this from also skipping a *real* breakage, such
-    as the seam import at the top of the module failing.
+    as the seam import at the top of the module failing. A vendor SDK that is installed but
+    no longer has what the adapter imports is a breakage too, not a missing extra.
     """
     try:
         return importlib.import_module(module)
     except ImportError as e:
         assert f"agentduet-adapters[{extra}]" in str(e), (
             f"{module} failed to import for a reason other than its missing extra: {e}"
+        )
+        assert extra in VENDOR and not _installed(VENDOR[extra]), (
+            f"the {extra} extra is installed, but {module} does not import: {e.__cause__}"
         )
         pytest.skip(f"{extra} extra not installed")
 
