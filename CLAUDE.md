@@ -23,9 +23,10 @@ uv run ruff format src tests examples && uv run ruff check src tests examples
 uv build                                      # wheel + sdist
 ```
 
-**The SDK is limited to `agentduet>=1.1,<2`.** pip may install pre-releases of a package when a
-requirement names one, so a floor such as `>=2.0.0b1`, or no upper limit, can give people who
-install this package an SDK beta. Allow 2.x just before 2.0.0 is stable, with `>=1.1,<3` (#18).
+**The SDK is limited to `agentduet>=1.1,<3`.** The adapters use only names that are the same in 1.1
+and 2.0, so run the tests on both. pip may install pre-releases of a package when a requirement
+names one, so a floor such as `>=2.0.0b1`, or no upper limit, can give people who install this
+package an SDK beta.
 
 ## Rules
 
