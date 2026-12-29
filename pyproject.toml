@@ -30,7 +30,7 @@ classifiers = [
 # upper limit: pip may install pre-releases of a package when a requirement names one, so
 # without these, installing this package could bring in an SDK beta.
 dependencies = [
-    "agentduet>=1.1,<2",
+    "agentduet>=1.1,<3",
 ]
 
 [project.urls]
